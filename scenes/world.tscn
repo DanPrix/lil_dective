@@ -1,0 +1,96 @@
+[gd_scene load_steps=13 format=3 uid="uid://lpevwoqcxutq"]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_71j4m"]
+[ext_resource type="PackedScene" uid="uid://b1asf0igkaexw" path="res://objects/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://8fm1jhrql31q" path="res://objects/trigger.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://bosxwsf4mgath" path="res://objects/wall.tscn" id="3_4wyf3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
+sky_top_color = Color(0.21022, 0.608416, 0.880913, 1)
+
+[sub_resource type="Sky" id="Sky_4wyf3"]
+sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 2
+sky = SubResource("Sky_4wyf3")
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_71j4m"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
+albedo_color = Color(0.324203, 0.531464, 0.374292, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_i7141"]
+size = Vector2(10, 10)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
+albedo_color = Color(0.419851, 0.178401, 0.382278, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qfnet"]
+material = SubResource("StandardMaterial3D_71j4m")
+top_radius = 0.1
+bottom_radius = 0.25
+height = 0.5
+
+[node name="Main" type="Node3D" node_paths=PackedStringArray("r_obj", "l_obj", "coll_obj")]
+script = ExtResource("1_71j4m")
+r_obj = NodePath("RWall")
+l_obj = NodePath("LWall")
+coll_obj = NodePath("CollectableItem")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k0juu")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108379, -0.475521, 0.0769591)
+shape = SubResource("BoxShape3D_71j4m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("StandardMaterial3D_qfnet")
+mesh = SubResource("QuadMesh_i7141")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01368, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.173648, 0.984808, 0, -0.984808, 0.173648, 0, 8, 0)
+
+[node name="RightT" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.14082, 0.231241, -5.37401)
+trigger_name = "r"
+look_at_point = NodePath("../RWall")
+nums_of_buttons = 3
+choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
+
+[node name="LeftT" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.56255, 0.21985, -5.49557)
+trigger_name = "l"
+hint_text = "Переместить"
+look_at_point = NodePath("../LWall")
+nums_of_buttons = 3
+choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
+
+[node name="LWall" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.57277, 0.731933, -5.61868)
+
+[node name="RWall" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12626, 0.731933, -5.61868)
+
+[node name="CollectableItem" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.43568)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollectableItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("CylinderMesh_qfnet")
+
+[node name="ItemTrigger" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0132474, 0.024479, -4.07097)
+trigger_name = "item"
+look_at_point = NodePath("../CollectableItem")
+choices_array = Array[String](["Взять", "2", "3", "4"])

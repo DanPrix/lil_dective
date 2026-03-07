@@ -1,0 +1,330 @@
+[gd_scene load_steps=52 format=3 uid="uid://dscf1ghiuca13"]
+
+[ext_resource type="PackedScene" uid="uid://b1asf0igkaexw" path="res://objects/player.tscn" id="1_p7pun"]
+[ext_resource type="PackedScene" uid="uid://blq84pve8j8j0" path="res://assets/soviet_interior/Toilet02_LOD0.gltf" id="2_1k5pd"]
+[ext_resource type="PackedScene" uid="uid://dm3345f1quryg" path="res://assets/soviet_interior/Bathroom_Shower_LOD0.gltf" id="3_phhtu"]
+[ext_resource type="PackedScene" uid="uid://4pl4hc70lpox" path="res://assets/soviet_interior/Bath_LOD0.gltf" id="4_dpq4j"]
+[ext_resource type="PackedScene" uid="uid://dxe7ywk00hw72" path="res://assets/soviet_interior/Sink02_LOD0.gltf" id="5_c4yg0"]
+[ext_resource type="PackedScene" uid="uid://ywfnqrqe68ml" path="res://assets/soviet_interior/Bathroom_WaterTap_LOD0.gltf" id="6_lasfx"]
+[ext_resource type="PackedScene" uid="uid://bosxwsf4mgath" path="res://objects/wall.tscn" id="7_150o4"]
+[ext_resource type="PackedScene" uid="uid://kb17ruw84mjf" path="res://assets/soviet_interior/Bathroom_CurtainBeam_LOD0.gltf" id="7_dpq4j"]
+[ext_resource type="PackedScene" uid="uid://tkbctje3mpjd" path="res://assets/soviet_interior/Mirror_Shelf_a_LOD0.gltf" id="8_c4yg0"]
+[ext_resource type="PackedScene" uid="uid://deobbdqmg7bkv" path="res://assets/soviet_interior/Towel_a.gltf" id="10_c4yg0"]
+[ext_resource type="PackedScene" uid="uid://b6k3cy4qb6dur" path="res://assets/soviet_interior/WallShelf_c_LOD0.gltf" id="11_lasfx"]
+[ext_resource type="PackedScene" uid="uid://bpo7b00fp45hq" path="res://assets/soviet_interior/Curtains_LOD0.gltf" id="12_7i4ne"]
+[ext_resource type="PackedScene" uid="uid://c4ermk4flyg6y" path="res://assets/soviet_interior/Lamp03_LOD0.gltf" id="12_150o4"]
+[ext_resource type="PackedScene" uid="uid://bcopb6e5vdd05" path="res://assets/soviet_interior/Carpet_Entrance_LOD0.gltf" id="13_sys5n"]
+[ext_resource type="PackedScene" uid="uid://tct0y7qmevn7" path="res://assets/soviet_interior/HousePlant02_LOD0.gltf" id="14_o73j2"]
+[ext_resource type="PackedScene" uid="uid://cl8ccwjuahcp0" path="res://assets/soviet_interior/Stove02_LOD0.gltf" id="17_h6gbk"]
+[ext_resource type="PackedScene" uid="uid://c1xr4gtuy104j" path="res://assets/soviet_interior/Table04_LOD0.gltf" id="18_jelwa"]
+[ext_resource type="PackedScene" uid="uid://rg2asbknejot" path="res://assets/soviet_interior/Chair08_LOD0.gltf" id="19_dl7fx"]
+[ext_resource type="PackedScene" uid="uid://njdrpd7hdp60" path="res://assets/soviet_interior/Kitchen02_LOD0.gltf" id="20_2i3in"]
+[ext_resource type="PackedScene" uid="uid://3sp0wotsdlvv" path="res://assets/soviet_interior/Kettle_LOD0.gltf" id="20_27vnp"]
+[ext_resource type="PackedScene" uid="uid://cyl4b4jag8jtp" path="res://assets/soviet_interior/CuttingBoard02_LOD0.gltf" id="21_fn8jv"]
+[ext_resource type="PackedScene" uid="uid://bfviyjecy6xfn" path="res://assets/soviet_interior/Pan03a_LOD0.gltf" id="21_w7lrd"]
+[ext_resource type="PackedScene" uid="uid://cp76ds4favvhw" path="res://assets/soviet_interior/Fridge_Mini_LOD0.gltf" id="23_7daf5"]
+[ext_resource type="PackedScene" uid="uid://bgjme8mej35e" path="res://assets/soviet_interior/Kitchen_Shelf02_LOD0.gltf" id="24_1f2ev"]
+[ext_resource type="PackedScene" uid="uid://bl8kblk1jv0hc" path="res://assets/soviet_interior/Chandelier01_b_LOD0.gltf" id="24_x8btd"]
+[ext_resource type="PackedScene" uid="uid://cbjo447j28mgf" path="res://assets/soviet_interior/Plate_Dirty_Stack_LOD0.gltf" id="26_r7adt"]
+[ext_resource type="PackedScene" uid="uid://ba8mxm5jdas53" path="res://assets/soviet_interior/Carpet_Straight02_LOD0.gltf" id="27_ak100"]
+[ext_resource type="PackedScene" uid="uid://cxtcace6h17nn" path="res://assets/soviet_interior/Bed03a_LOD0.gltf" id="28_ac0b4"]
+[ext_resource type="PackedScene" uid="uid://cl8uukjq6ths6" path="res://assets/soviet_interior/Bed_Pillow_LOD0.gltf" id="29_pbpd2"]
+[ext_resource type="PackedScene" uid="uid://cfug6weufv82t" path="res://assets/soviet_interior/Blanket_single_Rolled_LOD0.gltf" id="30_kme0b"]
+[ext_resource type="PackedScene" uid="uid://dedpj14bjlpk7" path="res://assets/soviet_interior/Table02_LOD0.gltf" id="31_lc7wt"]
+[ext_resource type="PackedScene" uid="uid://o0jxu1prb8d4" path="res://assets/soviet_interior/Light01_Table_LOD0.gltf" id="32_tcns6"]
+[ext_resource type="PackedScene" uid="uid://cmm3bk6fhddt" path="res://assets/soviet_interior/FolderGroup01_LOD0.gltf" id="33_e1ygh"]
+[ext_resource type="PackedScene" uid="uid://chr7vjqrd2q7t" path="res://assets/soviet_interior/CoffeePot_LOD0.gltf" id="34_1s4ng"]
+[ext_resource type="PackedScene" uid="uid://bxhm8mpmn4uss" path="res://assets/soviet_interior/Cup01_LOD0.gltf" id="35_1qxey"]
+[ext_resource type="PackedScene" uid="uid://bo5aj4n2rfck8" path="res://assets/soviet_interior/Sofa02_Yellow.gltf" id="36_amda7"]
+[ext_resource type="PackedScene" uid="uid://dgbcnpxhx1rdi" path="res://assets/soviet_interior/Tumb01_LOD0.gltf" id="37_xggat"]
+[ext_resource type="PackedScene" uid="uid://qg22mopdnf0s" path="res://assets/soviet_interior/Television01_LOD0.gltf" id="38_pwuxe"]
+[ext_resource type="PackedScene" uid="uid://bg2b1mie0fhfs" path="res://assets/soviet_interior/Bookshelf02_LOD0.gltf" id="39_xu30q"]
+[ext_resource type="PackedScene" uid="uid://b4mow1i2f1drp" path="res://assets/soviet_interior/Nightstand_Closed_LOD0.gltf" id="40_cirlx"]
+[ext_resource type="PackedScene" uid="uid://byw18464alpva" path="res://assets/soviet_interior/Light02_Table_LOD0.gltf" id="41_lo3bs"]
+[ext_resource type="PackedScene" uid="uid://3sh1piqv5gw5" path="res://assets/soviet_interior/Telephone01_LOD0.gltf" id="42_dhq87"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
+sky_top_color = Color(0.21022, 0.608416, 0.880913, 1)
+
+[sub_resource type="Sky" id="Sky_4wyf3"]
+sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 2
+sky = SubResource("Sky_4wyf3")
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_71j4m"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
+albedo_color = Color(0.628035, 0.511696, 0.27472, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_i7141"]
+size = Vector2(6, 6)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o73j2"]
+height = 0.4
+radius = 0.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7i4ne"]
+size = Vector3(2.25, 0.7, 0.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mrexv"]
+radius = 0.15
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k0juu")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_71j4m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("StandardMaterial3D_qfnet")
+mesh = SubResource("QuadMesh_i7141")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="Player" parent="." instance=ExtResource("1_p7pun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01368, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.173648, 0.984808, 0, -0.984808, 0.173648, 0, 8, 0)
+visible = false
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Wall" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(2.3, 0, 0, 0, 3, 0, 0, 0, 0.1, -1.85, 1.5, 3)
+
+[node name="Wall8" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(2.3, 0, 0, 0, 3, 0, 0, 0, 0.1, 1.85, 1.5, 3)
+
+[node name="Wall6" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(2.27, 0, 0, 0, 3, 0, 0, 0, 0.1, -1.83, 1.5, 0)
+
+[node name="Wall2" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(6, 0, 0, 0, 3, 0, 0, 0, 0.1, 0, 1.5, -3)
+
+[node name="Wall3" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 6, 3, 1.5, 0)
+
+[node name="Wall4" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 6, -3, 1.5, 0)
+
+[node name="Wall5" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 1.4, -0.73, 1.5, 2.3)
+
+[node name="Wall9" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 0.6, -0.73, 1.5, 0.3)
+
+[node name="Wall7" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 2, 0.73, 1.5, 2)
+
+[node name="Wall10" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 3, 0.73, 1.5, -1.5)
+
+[node name="Potolok" parent="Walls" instance=ExtResource("7_150o4")]
+transform = Transform3D(6, 0, 0, 0, 0.1, 0, 0, 0, 6, 0, 3, 0)
+
+[node name="BathRoom" type="Node3D" parent="."]
+
+[node name="Toilet02_LOD02" parent="BathRoom" instance=ExtResource("2_1k5pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 0.6)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BathRoom/Toilet02_LOD02"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BathRoom/Toilet02_LOD02/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.2, 0)
+shape = SubResource("CylinderShape3D_o73j2")
+
+[node name="Bathroom_Shower_LOD02" parent="BathRoom" instance=ExtResource("3_phhtu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.875, 0, 2.5)
+
+[node name="Bath_LOD02" parent="BathRoom" instance=ExtResource("4_dpq4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 2.5)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BathRoom/Bath_LOD02"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BathRoom/Bath_LOD02/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_7i4ne")
+
+[node name="Sink02_LOD02" parent="BathRoom" instance=ExtResource("5_c4yg0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.73, 0, 1.4)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BathRoom/Sink02_LOD02"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BathRoom/Sink02_LOD02/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0999999)
+shape = SubResource("CylinderShape3D_mrexv")
+
+[node name="Bathroom_WaterTap_LOD02" parent="BathRoom" instance=ExtResource("6_lasfx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.76, -0.15, 1.4)
+
+[node name="Bathroom_CurtainBeam_LOD02" parent="BathRoom" instance=ExtResource("7_dpq4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.87, 0.2, 2.3)
+
+[node name="Mirror_Shelf_a_LOD02" parent="BathRoom" instance=ExtResource("8_c4yg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.47, 1.175)
+
+[node name="Lamp03_LOD02" parent="BathRoom" instance=ExtResource("12_150o4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.45283, 1.2)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="BathRoom/Lamp03_LOD02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+light_color = Color(0.856115, 0.872134, 0.730457, 1)
+light_bake_mode = 1
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+
+[node name="WallShelf_c_LOD02" parent="BathRoom" instance=ExtResource("11_lasfx")]
+transform = Transform3D(-4.37114e-08, 0, -0.8, 0, 1, 0, 1, 0, -3.49691e-08, -1.8, 1.2, 0.05)
+
+[node name="Towel_a2" parent="BathRoom" instance=ExtResource("10_c4yg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.83, 1.2, 0.55)
+
+[node name="Curtains_LOD02" parent="BathRoom" instance=ExtResource("12_7i4ne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.87, 0, 1.7)
+
+[node name="Carpet_Entrance_LOD02" parent="BathRoom" instance=ExtResource("13_sys5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 1.9)
+
+[node name="HousePlant02_LOD02" parent="BathRoom" instance=ExtResource("14_o73j2")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.6, 1.36, 0.22)
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Table04_LOD02" parent="Kitchen" instance=ExtResource("18_jelwa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -1.7)
+
+[node name="Chair08_LOD02" parent="Kitchen/Table04_LOD02" instance=ExtResource("19_dl7fx")]
+transform = Transform3D(0.989554, 0, 0.144166, 0, 1, 0, -0.144166, 0, 0.989554, 0, 0, 0.6)
+
+[node name="Chair08_LOD04" parent="Kitchen/Table04_LOD02" instance=ExtResource("19_dl7fx")]
+transform = Transform3D(0.954042, 0, -0.299674, 0, 1, 0, 0.299674, 0, 0.954042, -0.5, 0, -0.3)
+
+[node name="Pan03a_LOD02" parent="Kitchen" instance=ExtResource("21_w7lrd")]
+transform = Transform3D(0.960866, 0, 0.277013, 0, 1, 0, -0.277013, 0, 0.960866, -2.55757, 0.233579, -1.27218)
+
+[node name="Kitchen_Shelf02_LOD02" parent="Kitchen" instance=ExtResource("24_1f2ev")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -2.93987, 0.280223, -0.566821)
+visible = false
+
+[node name="Kitchen02_LOD02" parent="Kitchen" instance=ExtResource("20_2i3in")]
+transform = Transform3D(0.9, 7.86805e-08, 0, -7.86805e-08, 0.9, 0, 0, 0, -0.9, -2.23697, 0, -2.11304)
+
+[node name="CuttingBoard02_LOD02" parent="Kitchen/Kitchen02_LOD02" instance=ExtResource("21_fn8jv")]
+transform = Transform3D(1.07587, -9.71364e-08, 0.277637, 9.40551e-08, 1.11111, 2.42718e-08, 0.277637, 1.97373e-15, -1.07587, -0.353448, 0.627826, -0.945137)
+
+[node name="Stove02_LOD02" parent="Kitchen" instance=ExtResource("17_h6gbk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53556, 0, -0.522159)
+
+[node name="Kettle_LOD02" parent="Kitchen/Stove02_LOD02" instance=ExtResource("20_27vnp")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.15, 1.02, 0.2)
+
+[node name="Fridge_Mini_LOD02" parent="Kitchen" instance=ExtResource("23_7daf5")]
+transform = Transform3D(-3.0598e-08, 0, -0.9, 0, 0.85, 0, 0.7, 0, -3.93403e-08, -0.938248, 0.87, -2.64208)
+
+[node name="Chandelier01_b_LOD02" parent="Kitchen" instance=ExtResource("24_x8btd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.12151, -1.3)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Kitchen/Chandelier01_b_LOD02"]
+transform = Transform3D(-0.797279, 0.603612, -9.6085e-08, -8.74228e-08, 4.37114e-08, 1, 0.603612, 0.797279, 1.79193e-08, -0.109641, 0.278651, -0.294911)
+light_energy = 0.7
+light_indirect_energy = 5.0
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+spot_angle = 89.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Kitchen/Chandelier01_b_LOD02"]
+transform = Transform3D(-0.797279, 0.603612, -9.6085e-08, -8.74228e-08, 4.37114e-08, 1, 0.603612, 0.797279, 1.79193e-08, 0.308352, 0.278651, 0.0663629)
+light_energy = 0.7
+light_indirect_energy = 5.0
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+spot_angle = 89.0
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Kitchen/Chandelier01_b_LOD02"]
+transform = Transform3D(-0.797279, 0.603612, -9.6085e-08, -8.74228e-08, 4.37114e-08, 1, 0.603612, 0.797279, 1.79193e-08, -0.223364, 0.278651, 0.241273)
+light_energy = 0.7
+light_indirect_energy = 5.0
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+spot_angle = 89.0
+
+[node name="Plate_Dirty_Stack_LOD02" parent="Kitchen" instance=ExtResource("26_r7adt")]
+transform = Transform3D(0.920443, 0, 0.390876, 0, 1, 0, -0.390876, 0, 0.920443, 0.377956, 0.809278, -1.81805)
+
+[node name="MainRoom" type="Node3D" parent="."]
+
+[node name="Carpet_Straight02_LOD02" parent="MainRoom" instance=ExtResource("27_ak100")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.88686, 0, 0.663125)
+
+[node name="Bed03a_LOD02" parent="MainRoom" instance=ExtResource("28_ac0b4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37788, 0, -1.73384)
+
+[node name="Bed_Pillow_LOD02" parent="MainRoom/Bed03a_LOD02" instance=ExtResource("29_pbpd2")]
+transform = Transform3D(0.978115, 0.0390553, 0.204367, 0, 0.982225, -0.187707, -0.208065, 0.183599, 0.960729, 0.12715, 0.482337, -0.811613)
+
+[node name="Blanket_single_Rolled_LOD02" parent="MainRoom/Bed03a_LOD02" instance=ExtResource("30_kme0b")]
+transform = Transform3D(-0.0937489, 0.0129486, 0.995512, 0.0554727, 0.99843, -0.00776261, -0.994049, 0.054496, -0.09432, -0.0441458, 0.482119, 0.632213)
+
+[node name="Table02_LOD02" parent="MainRoom" instance=ExtResource("31_lc7wt")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.52942, 0, 0.410223)
+
+[node name="Light01_Table_LOD02" parent="MainRoom/Table02_LOD02" instance=ExtResource("32_tcns6")]
+transform = Transform3D(-0.194885, 0, -0.980826, 0, 1, 0, 0.980826, 0, -0.194885, 0.232861, 0.827869, -0.724007)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="MainRoom/Table02_LOD02/Light01_Table_LOD02"]
+transform = Transform3D(0.88575, -0.194885, -0.421267, 0.429503, -2.98023e-08, 0.903066, -0.175994, -0.980826, 0.0837035, 0.180472, 0.316939, 0.00651717)
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+spot_angle = 70.0
+
+[node name="FolderGroup01_LOD02" parent="MainRoom/Table02_LOD02" instance=ExtResource("33_e1ygh")]
+transform = Transform3D(0.944926, 0, 0.327284, 0, 1, 0, -0.327284, 0, 0.944926, -0.265329, 0.831362, 0.395272)
+
+[node name="CoffeePot_LOD02" parent="MainRoom/Table02_LOD02" instance=ExtResource("34_1s4ng")]
+transform = Transform3D(-0.426916, 0, -0.904291, 0, 1, 0, 0.904291, 0, -0.426916, 0.252156, 0.827009, 0.652163)
+
+[node name="Cup01_LOD02" parent="MainRoom/Table02_LOD02" instance=ExtResource("35_1qxey")]
+transform = Transform3D(-0.822591, 0, 0.568634, 0, 1, 0, -0.568634, 0, -0.822591, 0.201698, 0.834385, 0.0505027)
+
+[node name="Sofa02_Yellow2" parent="MainRoom" instance=ExtResource("36_amda7")]
+transform = Transform3D(-0.9, 0, -1.35896e-07, 0, 1, 0, 1.35896e-07, 0, -0.9, 2.56192, 0, 2.10077)
+
+[node name="Tumb01_LOD02" parent="MainRoom" instance=ExtResource("37_xggat")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.09379, -0.00950164, 1.92934)
+
+[node name="Television01_LOD02" parent="MainRoom/Tumb01_LOD02" instance=ExtResource("38_pwuxe")]
+transform = Transform3D(1.24979, 0, -0.022688, 0, 1.25, 0, 0.022688, 0, 1.24979, -0.123299, 0.819772, 0.142602)
+
+[node name="Bookshelf02_LOD02" parent="MainRoom" instance=ExtResource("39_xu30q")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.78001, 0.850224, 0.45028)
+
+[node name="Nightstand_Closed_LOD02" parent="MainRoom" instance=ExtResource("40_cirlx")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.37744, 0, -2.44999)
+
+[node name="Light02_Table_LOD02" parent="MainRoom/Nightstand_Closed_LOD02" instance=ExtResource("41_lo3bs")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.011797, 0.842409, -0.197664)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MainRoom/Nightstand_Closed_LOD02/Light02_Table_LOD02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.198252, 0)
+light_energy = 0.7
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 5.0
+
+[node name="Telephone01_LOD02" parent="MainRoom/Nightstand_Closed_LOD02" instance=ExtResource("42_dhq87")]
+transform = Transform3D(0.35109, 0, -0.936342, 0, 1, 0, 0.936342, 0, 0.35109, 0.0396259, 0.831546, 0.129611)

@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1asf0igkaexw"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_eqqp1"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bxedw"]
+radius = 0.2
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eqqp1"]
+radius = 0.2
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_eqqp1")
+SPEED = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_bxedw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_eqqp1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="InteractRay" type="RayCast3D" parent="Camera3D"]
+target_position = Vector3(0, 0, -3)
+
+[node name="Hint" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Текст подсказки"
+
+[node name="InventoryCont" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
