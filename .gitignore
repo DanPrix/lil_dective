@@ -1,5 +1,8 @@
 # Redot 4+ specific ignores
 .godot/
+.redot/
 /android/
 /addons/
 /assets/
+PROJECT.md
+PROJECT_DESCRIPTION.md

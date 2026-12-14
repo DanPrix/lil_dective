@@ -1,9 +1,23 @@
-[gd_scene load_steps=13 format=3 uid="uid://lpevwoqcxutq"]
+[gd_scene load_steps=35 format=3 uid="uid://lpevwoqcxutq"]
 
-[ext_resource type="Script" path="res://scripts/world.gd" id="1_71j4m"]
+[ext_resource type="Script" uid="uid://doa1rg1rnusn2" path="res://scripts/world.gd" id="1_71j4m"]
 [ext_resource type="PackedScene" uid="uid://b1asf0igkaexw" path="res://objects/player.tscn" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://8fm1jhrql31q" path="res://objects/trigger.tscn" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://bosxwsf4mgath" path="res://objects/wall.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" path="res://objects/items/key_model.tscn" id="3_keymodel"]
+[ext_resource type="PackedScene" uid="uid://ugly11moqe8w" path="res://objects/door.tscn" id="4_door"]
+[ext_resource type="Resource" uid="uid://bt1h0dmu77vmf" path="res://scripts/items/ConeItem.tres" id="5_q5onr"]
+[ext_resource type="Script" uid="uid://8k8ushfdsseo" path="res://scripts/FSM/state_machine.gd" id="5_qfnet"]
+[ext_resource type="Script" uid="uid://cpddfyk7bfypo" path="res://scripts/trigger_action/item_action.gd" id="5_w7kh3"]
+[ext_resource type="Script" uid="uid://cwtq7rtjytrtm" path="res://scripts/FSM/explore_state.gd" id="6_i7141"]
+[ext_resource type="Resource" path="res://scripts/items/KeyItem.tres" id="6_keyitem"]
+[ext_resource type="Script" uid="uid://jkdtoaj1ugk4" path="res://scripts/FSM/inventory_state.gd" id="7_i7141"]
+[ext_resource type="Script" uid="uid://bdp1oemo8el3r" path="res://scripts/FSM/pause_state.gd" id="8_4mrxx"]
+[ext_resource type="Script" uid="uid://ujqtxf28dknh" path="res://scripts/FSM/trigger_state.gd" id="8_7r4gi"]
+[ext_resource type="Script" uid="uid://bq35e4nyqhliu" path="res://scripts/inventory.gd" id="11_e3hyu"]
+[ext_resource type="Script" uid="uid://dnn8my1h0k18u" path="res://scripts/FSM/inspect_state.gd" id="12_o8fc1"]
+[ext_resource type="Script" uid="uid://davi52c1rgdew" path="res://scripts/timers.gd" id="13_jhx03"]
+[ext_resource type="Script" uid="uid://c3iifv3vef15t" path="res://scripts/trigger_action/door_action.gd" id="14_dooraction"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwgxs"]
 sky_top_color = Color(0.21022, 0.608416, 0.880913, 1)
@@ -15,6 +29,7 @@ sky_material = SubResource("ProceduralSkyMaterial_rwgxs")
 background_mode = 2
 sky = SubResource("Sky_4wyf3")
 tonemap_mode = 2
+volumetric_fog_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_71j4m"]
 size = Vector3(10, 1, 10)
@@ -26,20 +41,43 @@ albedo_color = Color(0.324203, 0.531464, 0.374292, 1)
 size = Vector2(10, 10)
 orientation = 1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
+[sub_resource type="Resource" id="Resource_w7kh3"]
+script = ExtResource("5_w7kh3")
+item = ExtResource("5_q5onr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhx03"]
 albedo_color = Color(0.419851, 0.178401, 0.382278, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_qfnet"]
-material = SubResource("StandardMaterial3D_71j4m")
+material = SubResource("StandardMaterial3D_jhx03")
 top_radius = 0.1
 bottom_radius = 0.25
 height = 0.5
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("r_obj", "l_obj", "coll_obj")]
+[sub_resource type="Resource" id="Resource_keyitemaction"]
+script = ExtResource("5_w7kh3")
+item = ExtResource("6_keyitem")
+
+[sub_resource type="Resource" id="Resource_dooraction"]
+script = ExtResource("14_dooraction")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7kh3"]
+bg_color = Color(0.295867, 0.295867, 0.295866, 0.392157)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e3hyu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w7kh3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q5onr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jhx03"]
+
+[node name="Main" type="Node3D"]
 script = ExtResource("1_71j4m")
-r_obj = NodePath("RWall")
-l_obj = NodePath("LWall")
-coll_obj = NodePath("CollectableItem")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_k0juu")
@@ -55,26 +93,12 @@ material_override = SubResource("StandardMaterial3D_qfnet")
 mesh = SubResource("QuadMesh_i7141")
 skeleton = NodePath("../CollisionShape3D")
 
-[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+[node name="Player" parent="." node_paths=PackedStringArray("inventory_ui") instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01368, 0)
+inventory_ui = NodePath("../UI/InventoryCont")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.173648, 0.984808, 0, -0.984808, 0.173648, 0, 8, 0)
-
-[node name="RightT" parent="." instance=ExtResource("2_rwgxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.14082, 0.231241, -5.37401)
-trigger_name = "r"
-look_at_point = NodePath("../RWall")
-nums_of_buttons = 3
-choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
-
-[node name="LeftT" parent="." instance=ExtResource("2_rwgxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.56255, 0.21985, -5.49557)
-trigger_name = "l"
-hint_text = "Переместить"
-look_at_point = NodePath("../LWall")
-nums_of_buttons = 3
-choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
 
 [node name="LWall" parent="." instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.57277, 0.731933, -5.61868)
@@ -82,15 +106,278 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.57277, 0.731933, -5.61868)
 [node name="RWall" parent="." instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12626, 0.731933, -5.61868)
 
-[node name="CollectableItem" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.43568)
+[node name="Door" parent="." instance=ExtResource("4_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -2.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollectableItem"]
+[node name="Triggers" type="Node" parent="."]
+
+[node name="RightT" parent="Triggers" instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.14082, 0.231241, -5.37401)
+hint_text = "Переместить"
+look_at_point = NodePath("../../RWall")
+nums_of_buttons = 3
+choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
+
+[node name="LeftT" parent="Triggers" instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.56255, 0.21985, -5.49557)
+hint_text = "Переместить"
+look_at_point = NodePath("../../LWall")
+nums_of_buttons = 3
+choices_array = Array[String](["Правее", "Левее", "Выше", "4"])
+
+[node name="ItemTrigger" parent="Triggers" instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0132474, 0.024479, -4.07097)
+action = SubResource("Resource_w7kh3")
+hint_text = "Взять конус"
+look_at_point = NodePath("CollectableItem")
+move_to_point = NodePath("MovePoint")
+nums_of_buttons = 2
+choices_array = Array[String](["Взять", "Осмотреть", "3", "4"])
+
+[node name="CollectableItem" type="Node3D" parent="Triggers/ItemTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0132474, -0.024479, -0.36471)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Triggers/ItemTrigger/CollectableItem"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 mesh = SubResource("CylinderMesh_qfnet")
 
-[node name="ItemTrigger" parent="." instance=ExtResource("2_rwgxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0132474, 0.024479, -4.07097)
-trigger_name = "item"
-look_at_point = NodePath("../CollectableItem")
-choices_array = Array[String](["Взять", "2", "3", "4"])
+[node name="MovePoint" type="Node3D" parent="Triggers/ItemTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0.772)
+
+[node name="KeyT" parent="Triggers" instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5683385, 0.02, -4.1313696)
+action = SubResource("Resource_keyitemaction")
+hint_text = "Взять ключ"
+look_at_point = NodePath("CollectableItem")
+nums_of_buttons = 2
+choices_array = Array[String](["Взять", "Осмотреть"])
+
+[node name="CollectableItem" type="Node3D" parent="Triggers/KeyT"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="KeyModel" parent="Triggers/KeyT/CollectableItem" instance=ExtResource("3_keymodel")]
+
+[node name="DoorTrigger" parent="Triggers" instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0165896, 0.5, -2.5925753)
+action = SubResource("Resource_dooraction")
+hint_text = "Открыть"
+look_at_point = NodePath("../../Door")
+choices_array = Array[String](["Открыть"])
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_qfnet")
+
+[node name="ExploreState" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "state_machine")]
+script = ExtResource("6_i7141")
+player = NodePath("../../Player")
+state_machine = NodePath("..")
+
+[node name="InventoryState" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "inventory_ui", "thought_ui", "state_machine")]
+script = ExtResource("7_i7141")
+player = NodePath("../../Player")
+inventory_ui = NodePath("../../UI/InventoryCont")
+thought_ui = NodePath("../../UI/ThoughtUI")
+state_machine = NodePath("..")
+
+[node name="TriggerState" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "state_machine", "timer", "thought_ui")]
+script = ExtResource("8_7r4gi")
+player = NodePath("../../Player")
+state_machine = NodePath("..")
+timer = NodePath("../../Timers")
+thought_ui = NodePath("../../UI/ThoughtUI")
+
+[node name="PauseState" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "pause_ui", "state_machine", "thought_ui")]
+script = ExtResource("8_4mrxx")
+player = NodePath("../../Player")
+pause_ui = NodePath("../../UI/PauseUI")
+state_machine = NodePath("..")
+thought_ui = NodePath("../../UI/ThoughtUI")
+
+[node name="InspectState" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "state_machine", "thought_ui")]
+script = ExtResource("12_o8fc1")
+player = NodePath("../../Player")
+state_machine = NodePath("..")
+thought_ui = NodePath("../../UI/ThoughtUI")
+
+[node name="UI" type="Node" parent="."]
+
+[node name="PauseUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/PauseUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.126, 0.1299, 0.36, 0.733333)
+
+[node name="ChoiceUI" type="MarginContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBC" type="VBoxContainer" parent="UI/ChoiceUI"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="UI/ChoiceUI/VBC"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="WaitBar" type="Control" parent="UI/ChoiceUI/VBC"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="UI/ChoiceUI/VBC/WaitBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.329051, 0.372813, 0.655168, 1)
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="UI/ChoiceUI/VBC"]
+layout_mode = 2
+
+[node name="C1" type="Button" parent="UI/ChoiceUI/VBC/ChoicesContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+
+[node name="C2" type="Button" parent="UI/ChoiceUI/VBC/ChoicesContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+
+[node name="C3" type="Button" parent="UI/ChoiceUI/VBC/ChoicesContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+
+[node name="C4" type="Button" parent="UI/ChoiceUI/VBC/ChoicesContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+
+[node name="InventoryCont" type="MarginContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+script = ExtResource("11_e3hyu")
+
+[node name="Panel" type="Panel" parent="UI/InventoryCont"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w7kh3")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/InventoryCont/Panel"]
+layout_mode = 0
+offset_right = 1122.0
+offset_bottom = 618.0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="InvetoryHBC" type="HBoxContainer" parent="UI/InventoryCont/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Inventory" type="ItemList" parent="UI/InventoryCont/Panel/MarginContainer/InvetoryHBC"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_e3hyu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w7kh3")
+theme_override_styles/selected = SubResource("StyleBoxEmpty_q5onr")
+theme_override_styles/selected_focus = SubResource("StyleBoxEmpty_jhx03")
+item_count = 1
+max_columns = 5
+
+[node name="Label" type="Label" parent="UI/InventoryCont/Panel/MarginContainer/InvetoryHBC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="ThoughtUI" type="MarginContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="UI/ThoughtUI"]
+layout_mode = 2
+size_flags_vertical = 8
+horizontal_alignment = 1
+
+[node name="InspectUI" type="MarginContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/InspectUI"]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/InspectUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubViewport" type="SubViewport" parent="UI/InspectUI/VBoxContainer/SubViewportContainer"]
+handle_input_locally = false
+render_target_update_mode = 0
+
+[node name="ModelRoot" type="Node3D" parent="UI/InspectUI/VBoxContainer/SubViewportContainer/SubViewport"]
+
+[node name="Label" type="Label" parent="UI/InspectUI/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Timers" type="Node" parent="."]
+script = ExtResource("13_jhx03")
+
+[node name="ThougtTimer" type="Timer" parent="Timers"]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="item_selected" from="UI/InventoryCont/Panel/MarginContainer/InvetoryHBC/Inventory" to="UI/InventoryCont" method="_on_inventory_item_selected"]
+[connection signal="timeout" from="Timers/ThougtTimer" to="Timers" method="_on_thougt_timer_timeout"]

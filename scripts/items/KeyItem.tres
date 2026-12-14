@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BaseItem" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/base_item.gd" id="1_8iavq"]
+[ext_resource type="Texture2D" path="res://assets/key.png" id="1_keypng"]
+[ext_resource type="PackedScene" path="res://objects/items/key_model.tscn" id="2_keymodel"]
+
+[resource]
+script = ExtResource("1_8iavq")
+id = "key"
+name = "Ключ"
+description = "Маленький ключ."
+icon = ExtResource("1_keypng")
+model = ExtResource("2_keymodel")

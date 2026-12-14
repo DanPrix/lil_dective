@@ -82,10 +82,11 @@ environment = SubResource("Environment_k0juu")
 [node name="Floor" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_71j4m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_qfnet")
 mesh = SubResource("QuadMesh_i7141")
 skeleton = NodePath("../CollisionShape3D")
@@ -103,16 +104,16 @@ visible = false
 transform = Transform3D(2.3, 0, 0, 0, 3, 0, 0, 0, 0.1, -1.85, 1.5, 3)
 
 [node name="Wall8" parent="Walls" instance=ExtResource("7_150o4")]
-transform = Transform3D(2.3, 0, 0, 0, 3, 0, 0, 0, 0.1, 1.85, 1.5, 3)
+transform = Transform3D(2.8, 0, 0, 0, 3, 0, 0, 0, 0.1, 2.1, 1.5, 3)
 
 [node name="Wall6" parent="Walls" instance=ExtResource("7_150o4")]
 transform = Transform3D(2.27, 0, 0, 0, 3, 0, 0, 0, 0.1, -1.83, 1.5, 0)
 
 [node name="Wall2" parent="Walls" instance=ExtResource("7_150o4")]
-transform = Transform3D(6, 0, 0, 0, 3, 0, 0, 0, 0.1, 0, 1.5, -3)
+transform = Transform3D(6.5, 0, 0, 0, 3, 0, 0, 0, 0.1, 0.25, 1.5, -3)
 
 [node name="Wall3" parent="Walls" instance=ExtResource("7_150o4")]
-transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 6, 3, 1.5, 0)
+transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 6, 3.5, 1.5, 0)
 
 [node name="Wall4" parent="Walls" instance=ExtResource("7_150o4")]
 transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 6, -3, 1.5, 0)
@@ -130,7 +131,7 @@ transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 2, 0.73, 1.5, 2)
 transform = Transform3D(0.1, 0, 0, 0, 3, 0, 0, 0, 3, 0.73, 1.5, -1.5)
 
 [node name="Potolok" parent="Walls" instance=ExtResource("7_150o4")]
-transform = Transform3D(6, 0, 0, 0, 0.1, 0, 0, 0, 6, 0, 3, 0)
+transform = Transform3D(6.5, 0, 0, 0, 0.1, 0, 0, 0, 6, 0.25, 3, 0)
 
 [node name="BathRoom" type="Node3D" parent="."]
 
@@ -280,7 +281,7 @@ transform = Transform3D(0.978115, 0.0390553, 0.204367, 0, 0.982225, -0.187707, -
 transform = Transform3D(-0.0937489, 0.0129486, 0.995512, 0.0554727, 0.99843, -0.00776261, -0.994049, 0.054496, -0.09432, -0.0441458, 0.482119, 0.632213)
 
 [node name="Table02_LOD02" parent="MainRoom" instance=ExtResource("31_lc7wt")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.52942, 0, 0.410223)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 3.029, 0, 0.41)
 
 [node name="Light01_Table_LOD02" parent="MainRoom/Table02_LOD02" instance=ExtResource("32_tcns6")]
 transform = Transform3D(-0.194885, 0, -0.980826, 0, 1, 0, 0.980826, 0, -0.194885, 0.232861, 0.827869, -0.724007)
@@ -302,7 +303,7 @@ transform = Transform3D(-0.426916, 0, -0.904291, 0, 1, 0, 0.904291, 0, -0.426916
 transform = Transform3D(-0.822591, 0, 0.568634, 0, 1, 0, -0.568634, 0, -0.822591, 0.201698, 0.834385, 0.0505027)
 
 [node name="Sofa02_Yellow2" parent="MainRoom" instance=ExtResource("36_amda7")]
-transform = Transform3D(-0.9, 0, -1.35896e-07, 0, 1, 0, 1.35896e-07, 0, -0.9, 2.56192, 0, 2.10077)
+transform = Transform3D(-0.9, 0, -1.35896e-07, 0, 1, 0, 1.35896e-07, 0, -0.9, 3.062, 0, 2.101)
 
 [node name="Tumb01_LOD02" parent="MainRoom" instance=ExtResource("37_xggat")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.09379, -0.00950164, 1.92934)
@@ -311,10 +312,10 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.09379, -0.00950164, 1
 transform = Transform3D(1.24979, 0, -0.022688, 0, 1.25, 0, 0.022688, 0, 1.24979, -0.123299, 0.819772, 0.142602)
 
 [node name="Bookshelf02_LOD02" parent="MainRoom" instance=ExtResource("39_xu30q")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.78001, 0.850224, 0.45028)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.28, 0.85, 0.45)
 
 [node name="Nightstand_Closed_LOD02" parent="MainRoom" instance=ExtResource("40_cirlx")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.37744, 0, -2.44999)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.877, 0, -2.45)
 
 [node name="Light02_Table_LOD02" parent="MainRoom/Nightstand_Closed_LOD02" instance=ExtResource("41_lo3bs")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.011797, 0.842409, -0.197664)

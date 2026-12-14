@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BaseItem" load_steps=4 format=3 uid="uid://bt1h0dmu77vmf"]
+
+[ext_resource type="Script" path="res://scripts/items/base_item.gd" id="1_8iavq"]
+[ext_resource type="Texture2D" uid="uid://lugyrrmthl20" path="res://cone.png" id="1_dxxw6"]
+[ext_resource type="PackedScene" uid="uid://ypw22uo1gpv7" path="res://objects/items/cone_model.tscn" id="2_7ohr4"]
+
+[resource]
+script = ExtResource("1_8iavq")
+id = "cone"
+name = "Конус"
+description = "Обычный филетовый конус."
+icon = ExtResource("1_dxxw6")
+model = ExtResource("2_7ohr4")
